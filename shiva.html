@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Propagation</title>
+</head>
+<body>
+  <div id="grandparent" style="padding:40px; background:#ddd;">
+    Grandparent
+    <div id="parent" style="padding:30px; background:#bbb;">
+      Parent
+      <button id="child">Child</button>
+    </div>
+  </div>
+
+  <script>
+    function log(msg) {
+      console.log(msg);
+    }
+
+    const grandparent = document.getElementById('grandparent');
+    const parent = document.getElementById('parent');
+    const child = document.getElementById('child');
+
+    grandparent.addEventListener('click', () => log('Grandparent bubble'), false);
+    parent.addEventListener('click', () => log('Parent bubble'), false);
+    child.addEventListener('click', () => log('Child bubble'), false);
+    
+    grandparent.addEventListener('click', () => log('Grandparent capture'), true);
+    parent.addEventListener('click', () => log('Parent capture'), true);
+    child.addEventListener('click', () => log('Child capture'), true);
+  </script>
+</body>
+</html>
